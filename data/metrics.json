@@ -1,0 +1,581 @@
+{
+ "window": {
+  "start_utc": "2026-10-15",
+  "end_utc_exclusive": "2026-12-07",
+  "days": 53,
+  "weeks": [
+   {
+    "week_start_monday": "2026-10-12",
+    "days_in_window": 4
+   },
+   {
+    "week_start_monday": "2026-10-19",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-10-26",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-11-02",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-11-09",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-11-16",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-11-23",
+    "days_in_window": 7
+   },
+   {
+    "week_start_monday": "2026-11-30",
+    "days_in_window": 7
+   }
+  ],
+  "timezone": "UTC",
+  "percentile_method": "linear interpolation between order statistics"
+ },
+ "public_safe": true,
+ "tasks": {
+  "queue_records_total": 10390,
+  "with_at_least_one_event_in_window": 10285,
+  "without_any_event": 105,
+  "by_class_created": {
+   "work": 7410,
+   "merge": 2075,
+   "release": 800
+  },
+  "definition": "A task is one queue record (unique id in the queue). Created = time of its first event in the event log. Tasks are classed as merge, release or work by task type: merge and release tasks are plumbing, everything else is work."
+ },
+ "throughput": {
+  "verified_tasks_total": 8892,
+  "verified_work_tasks": 6469,
+  "verified_plumbing_tasks": 2423,
+  "verified_share_of_tasks_created_pct": 86.5,
+  "definition_verified": "A task is verified at the first \"verified\" event in its log (independent re-check passed).",
+  "per_full_week": {
+   "weeks": 7,
+   "min": 555,
+   "median": 899.0,
+   "max": 2255
+  },
+  "per_day": {
+   "days": 53,
+   "min": 32,
+   "median": 131.0,
+   "mean": 167.8,
+   "max": 504
+  },
+  "per_day_work_only": {
+   "median": 85.0,
+   "mean": 122.1
+  },
+  "verified_weekday_vs_weekend": null
+ },
+ "lead_time_minutes": {
+  "definition": "First \"starting\" event to first \"verified\" event, wall clock, includes any restarts, waits between attempts and the verification step. Only verified tasks with a start event.",
+  "start_to_verified": {
+   "n": 8721,
+   "p50": 14.8,
+   "p75": 46.0,
+   "p90": 194.8,
+   "p99": 1203.4,
+   "mean": 89.5
+  },
+  "start_to_verified_by_class": {
+   "merge": {
+    "n": 1732,
+    "p50": 5.4,
+    "p75": 8.3,
+    "p90": 17.0,
+    "p99": 108.3,
+    "mean": 10.1
+   },
+   "release": {
+    "n": 678,
+    "p50": 7.6,
+    "p75": 11.6,
+    "p90": 19.7,
+    "p99": 152.5,
+    "mean": 15.3
+   },
+   "work": {
+    "n": 6311,
+    "p50": 23.6,
+    "p75": 73.3,
+    "p90": 296.4,
+    "p99": 1289.2,
+    "mean": 119.2
+   }
+  },
+  "start_of_final_attempt_to_verified": {
+   "n": 8721,
+   "p50": 9.8,
+   "p75": 21.2,
+   "p90": 46.8,
+   "p99": 247.5,
+   "mean": 25.7
+  },
+  "first_event_to_verified": {
+   "n": 8721,
+   "p50": 28.9,
+   "p75": 128.1,
+   "p90": 413.4,
+   "p99": 2473.2,
+   "mean": 176.3
+  },
+  "verified_without_a_start_event_or_verified_before_start": 171,
+  "share_over_1h_pct": 21.3,
+  "share_over_24h_pct": 0.7,
+  "share_under_15min_pct": 50.3
+ },
+ "queue_wait_minutes": {
+  "definition": "Time from a task's first event to its first \"starting\" event. The queue has no enqueue timestamp, so the first event (the dispatcher's first look, at most one poll after enqueue) is the proxy. \"Ungated\" excludes tasks that ever waited on a declared gate (dependency, release, file or time).",
+  "all_started_tasks": {
+   "n": 9690,
+   "p50": 0.2,
+   "p75": 27.7,
+   "p90": 218.8,
+   "p99": 1611.3,
+   "mean": 87.4
+  },
+  "ungated_tasks": {
+   "n": 8595,
+   "p50": 0.0,
+   "p75": 12.8,
+   "p90": 126.9,
+   "p99": 922.3,
+   "mean": 56.9
+  },
+  "share_started_within_2min_pct": 56.9,
+  "share_waiting_over_1h_pct": 19.0,
+  "share_waiting_over_24h_pct": 1.1
+ },
+ "first_pass": {
+  "definition_strict": "Verified task with at most one \"starting\" event and no failed-verify, blocked, stalled or partial event in its whole history (the earlier, comparable definition).",
+  "verified_tasks": 8892,
+  "strict_count": 6238,
+  "strict_pct": 70.2,
+  "by_class": {
+   "merge": {
+    "verified": 1741,
+    "strict_pct": 93.6
+   },
+   "release": {
+    "verified": 682,
+    "strict_pct": 92.4
+   },
+   "work": {
+    "verified": 6469,
+    "strict_pct": 61.5
+   }
+  },
+  "verified_tasks_that_ever_had": {
+   "blocked": {
+    "count": 561,
+    "pct": 6.3
+   },
+   "failed-verify": {
+    "count": 576,
+    "pct": 6.5
+   },
+   "more_than_one_start": {
+    "count": 2360,
+    "pct": 26.5
+   },
+   "partial": {
+    "count": 91,
+    "pct": 1.0
+   },
+   "stalled": {
+    "count": 132,
+    "pct": 1.5
+   }
+  },
+  "extra_completed_runs_per_verified_task": {
+   "mean": 0.145,
+   "share_with_any_pct": 11.0
+  }
+ },
+ "rework_totals": {
+  "agent_launches": 14157,
+  "events": {
+   "failed-verify": 979,
+   "stalled": 167,
+   "blocked": 1688,
+   "partial": 157
+  }
+ },
+ "final_state": {
+  "definition": "Status in the per-task state file at snapshot time, all queue records (not window-limited).",
+  "all": {
+   "blocked": 511,
+   "done": 1276,
+   "verified": 8482,
+   "superseded": 34,
+   "partial": 11,
+   "failed-verify": 15,
+   "waiting-dependency": 4,
+   "running": 27,
+   "waiting-overlap": 24,
+   "verifying": 4,
+   "no_state_file": 1,
+   "merged": 1
+  },
+  "tasks_created_in_window": {
+   "verified": 8413,
+   "done": 1274,
+   "blocked": 504,
+   "superseded": 34,
+   "merged": 1,
+   "partial": 11,
+   "failed-verify": 15,
+   "waiting-dependency": 3,
+   "running": 10,
+   "waiting-overlap": 16,
+   "verifying": 4
+  },
+  "by_class": {
+   "work": {
+    "blocked": 205,
+    "done": 1105,
+    "verified": 6046,
+    "superseded": 34,
+    "partial": 11,
+    "failed-verify": 15,
+    "waiting-dependency": 4,
+    "running": 27,
+    "waiting-overlap": 24,
+    "verifying": 4,
+    "no_state_file": 1,
+    "merged": 1
+   },
+   "merge": {
+    "done": 57,
+    "verified": 1753,
+    "blocked": 286
+   },
+   "release": {
+    "done": 114,
+    "verified": 683,
+    "blocked": 20
+   }
+  },
+  "tasks_with_a_verified_event_ever": 8892,
+  "verified_event_but_other_final_status": {
+   "done": 514,
+   "blocked": 20,
+   "superseded": 29,
+   "merged": 1,
+   "partial": 1,
+   "failed-verify": 4,
+   "running": 2,
+   "verifying": 1,
+   "waiting-overlap": 1
+  },
+  "done_tasks": 1276,
+  "done_tasks_with_no_check_commands_configured": 456,
+  "note": "\"done\" = the run reached its terminal marker and the task was closed without a verified event; \"running\", \"verifying\" and \"waiting-*\" were still open at snapshot."
+ },
+ "concurrency": {
+  "definition": "Agent runs overlapping in time, from the run ledger (one row per run: start and end). Counted per minute; a run shorter than a minute counts for one minute.",
+  "runs_in_ledger_in_window": 9602,
+  "median_concurrent_while_any_run_active": 2.0,
+  "p90_concurrent_while_any_run_active": 7.0,
+  "mean_concurrent_all_minutes": 2.44,
+  "share_of_minutes_with_any_run_pct": 71.2,
+  "share_of_minutes_at_10_or_more_pct": 4.0,
+  "share_of_minutes_at_20_or_more_pct": 0.3
+ },
+ "failure_taxonomy": {
+  "definition": "Every failed-verify, stalled, blocked and partial event in the window is assigned to exactly one of 12 categories (events are state transitions logged once, not poll repeats). Failed-verify events with the generic log reason are attributed by reading the failing check output quoted in the follow-up task brief, matched in order per task.",
+  "total_events": 2991,
+  "tasks_with_any_event": 2252,
+  "failed_verify_events_with_generic_reason": 938,
+  "of_which_read_from_followup_brief": 568,
+  "categories": [
+   {
+    "key": "tests_red",
+    "family": "failed verification",
+    "label": "Tests or build red at the check",
+    "events": 144,
+    "tasks_affected": 90,
+    "share_pct": 4.8
+   },
+   {
+    "key": "conflict",
+    "family": "failed verification",
+    "label": "Merge conflict with newer mainline",
+    "events": 79,
+    "tasks_affected": 69,
+    "share_pct": 2.6
+   },
+   {
+    "key": "no_change",
+    "family": "failed verification",
+    "label": "No-change guard: a fix task changed nothing",
+    "events": 96,
+    "tasks_affected": 77,
+    "share_pct": 3.2
+   },
+   {
+    "key": "contract",
+    "family": "failed verification",
+    "label": "Process contract: unclean work tree, missing evidence marker or proof",
+    "events": 242,
+    "tasks_affected": 215,
+    "share_pct": 8.1
+   },
+   {
+    "key": "verification_infra",
+    "family": "failed verification",
+    "label": "Verification infrastructure: timeout, tool crash, disagreement between stages",
+    "events": 47,
+    "tasks_affected": 40,
+    "share_pct": 1.6
+   },
+   {
+    "key": "verify_unknown",
+    "family": "failed verification",
+    "label": "Failed verification, cause not recoverable from the logs",
+    "events": 371,
+    "tasks_affected": 302,
+    "share_pct": 12.4
+   },
+   {
+    "key": "stalled",
+    "family": "stalled",
+    "label": "Agent stalled: no output for a set interval",
+    "events": 167,
+    "tasks_affected": 149,
+    "share_pct": 5.6
+   },
+   {
+    "key": "agent_blocked",
+    "family": "blocked",
+    "label": "Agent ended its run reporting itself blocked",
+    "events": 894,
+    "tasks_affected": 846,
+    "share_pct": 29.9
+   },
+   {
+    "key": "held_or_superseded",
+    "family": "blocked",
+    "label": "Held, superseded or sent back by the owner, a coordinating agent, or an upstream failure",
+    "events": 321,
+    "tasks_affected": 303,
+    "share_pct": 10.7
+   },
+   {
+    "key": "orchestration_fault",
+    "family": "blocked",
+    "label": "Orchestration fault: launch error or agent process vanished without a result",
+    "events": 224,
+    "tasks_affected": 195,
+    "share_pct": 7.5
+   },
+   {
+    "key": "incomplete_closure",
+    "family": "partial",
+    "label": "Run finished but its report left items open without a follow-up task",
+    "events": 157,
+    "tasks_affected": 117,
+    "share_pct": 5.2
+   }
+  ],
+  "merge_gate_returns_not_in_taxonomy": {
+   "events": 214,
+   "tasks": 191,
+   "by_cause": {
+    "conflict": 76,
+    "tests_red": 115,
+    "static_check": 21,
+    "review_findings": 2
+   },
+   "note": "A merge gate returned a verified task to its author for a fix round."
+  },
+  "categories_shown": 11,
+  "events_in_categories_not_shown": 249,
+  "note_on_categories_not_shown": "One of the 12 categories (249 events) is not published. Shares are still of all 2,991 events, so the 11 published categories add up to 2,742 events."
+ },
+ "releases": {
+  "definition": "A release is an entry in the release ledger: a build promoted to release. A rollback is a ledger entry that switched the release back to an earlier build.",
+  "releases": 713,
+  "rollbacks": 7,
+  "rollbacks_per_100_releases": 0.98,
+  "days_with_a_release": 51,
+  "days": 53,
+  "releases_per_day": {
+   "mean": 13.45,
+   "median": 9.0,
+   "max": 52
+  },
+  "gap_hours_between_consecutive_releases": {
+   "n": 712,
+   "p50": 0.56,
+   "p75": 1.66,
+   "p90": 4.46,
+   "p99": 16.11,
+   "mean": 1.72
+  },
+  "longest_gap_hours": 30.4,
+  "rollback_dates": [
+   "2026-10-18",
+   "2026-10-21",
+   "2026-10-26",
+   "2026-11-16",
+   "2026-11-16",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "rollback_hours_since_previous_release": [
+   0.02,
+   3.75,
+   0.02,
+   2.29,
+   0.33,
+   0.11,
+   7.7
+  ]
+ },
+ "batching_effect": {
+  "definition": "Before = window start up to (not including) the split date; after = split date to window end. The rule: release only when a batch has accumulated (a count threshold, a severity exception, or an age limit), instead of after each merge. The rule was decided on the plumbing date and shows in the data from the batch date.",
+  "split_2026-11-02": {
+   "before": {
+    "days": 18,
+    "releases": 417,
+    "releases_per_day": 23.17,
+    "gap_hours_median": 0.47,
+    "gap_hours_p90": 2.08,
+    "gap_hours_mean": 0.93,
+    "rollbacks": 3,
+    "rollbacks_per_100_releases": 0.72,
+    "work_tasks_verified": 3745,
+    "work_tasks_verified_per_release": 9.0,
+    "verified_to_next_release_minutes": {
+     "n": 3745,
+     "p50": 23.5,
+     "p75": 73.2,
+     "p90": 193.8,
+     "p99": 1014.7,
+     "mean": 80.5
+    },
+    "work_tasks_not_yet_released_at_window_end": 0
+   },
+   "after": {
+    "days": 35,
+    "releases": 296,
+    "releases_per_day": 8.46,
+    "gap_hours_median": 1.16,
+    "gap_hours_p90": 7.21,
+    "gap_hours_mean": 2.84,
+    "rollbacks": 4,
+    "rollbacks_per_100_releases": 1.35,
+    "work_tasks_verified": 2724,
+    "work_tasks_verified_per_release": 9.2,
+    "verified_to_next_release_minutes": {
+     "n": 2703,
+     "p50": 125.5,
+     "p75": 304.3,
+     "p90": 582.5,
+     "p99": 1552.8,
+     "mean": 236.5
+    },
+    "work_tasks_not_yet_released_at_window_end": 21
+   }
+  },
+  "split_2026-10-29": {
+   "before": {
+    "days": 14,
+    "releases": 310,
+    "releases_per_day": 22.14,
+    "gap_hours_median": 0.49,
+    "gap_hours_p90": 2.08,
+    "gap_hours_mean": 0.96,
+    "rollbacks": 3,
+    "rollbacks_per_100_releases": 0.97,
+    "work_tasks_verified": 3100,
+    "work_tasks_verified_per_release": 10.0,
+    "verified_to_next_release_minutes": {
+     "n": 3100,
+     "p50": 23.2,
+     "p75": 73.8,
+     "p90": 193.3,
+     "p99": 1336.5,
+     "mean": 84.1
+    },
+    "work_tasks_not_yet_released_at_window_end": 0
+   },
+   "after": {
+    "days": 39,
+    "releases": 403,
+    "releases_per_day": 10.33,
+    "gap_hours_median": 0.68,
+    "gap_hours_p90": 6.18,
+    "gap_hours_mean": 2.31,
+    "rollbacks": 4,
+    "rollbacks_per_100_releases": 0.99,
+    "work_tasks_verified": 3369,
+    "work_tasks_verified_per_release": 8.4,
+    "verified_to_next_release_minutes": {
+     "n": 3348,
+     "p50": 93.3,
+     "p75": 275.9,
+     "p90": 515.2,
+     "p99": 1487.4,
+     "mean": 203.1
+    },
+    "work_tasks_not_yet_released_at_window_end": 21
+   }
+  }
+ },
+ "pull_requests": {
+  "definition": "Cycle time = merged time minus created time of a pull request. Weekly cycle times group by merge week; merge rate groups by creation week and divides merged by merged-plus-closed-unmerged (unresolved ones excluded). Only pull requests created or merged inside the window are reported.",
+  "created_in_window": {
+   "merged": 2950,
+   "merge_rate_of_resolved_pct": 95.2,
+   "total": 3529
+  },
+  "merged_in_window_cycle_minutes": {
+   "n": 2947,
+   "p50": 114.5,
+   "p75": 625.4,
+   "p90": 3648.7,
+   "p99": 5216.9,
+   "mean": 833.7
+  }
+ },
+ "plumbing_share": {
+  "definition": "Plumbing = merge and release tasks (merging verified work, cutting release batches, shipping). Share of agent runs = agent launches (start events that begin an agent run) on plumbing tasks divided by all agent launches; script starts (no agent session) are listed separately. Split at the plumbing date.",
+  "split_date": "2026-10-29",
+  "before": {
+   "days": 14,
+   "agent_launches": 6490,
+   "agent_launches_on_plumbing": 1106,
+   "plumbing_share_of_agent_launches_pct": 17.0,
+   "script_starts_total": 0,
+   "launches_by_class": {
+    "work": 5384,
+    "merge": 774,
+    "release": 332
+   }
+  },
+  "after": {
+   "days": 39,
+   "agent_launches": 7667,
+   "agent_launches_on_plumbing": 457,
+   "plumbing_share_of_agent_launches_pct": 6.0,
+   "script_starts_total": 1419,
+   "launches_by_class": {
+    "work": 7210,
+    "merge": 115,
+    "release": 342
+   }
+  }
+ }
+}

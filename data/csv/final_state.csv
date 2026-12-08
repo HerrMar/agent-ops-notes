@@ -1,0 +1,13 @@
+status,merge,release,work,all
+verified,1753,683,6046,8482
+done,57,114,1105,1276
+blocked,286,20,205,511
+superseded,0,0,34,34
+running,0,0,27,27
+waiting-overlap,0,0,24,24
+failed-verify,0,0,15,15
+partial,0,0,11,11
+waiting-dependency,0,0,4,4
+verifying,0,0,4,4
+no_state_file,0,0,1,1
+merged,0,0,1,1

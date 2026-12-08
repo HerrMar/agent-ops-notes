@@ -1,0 +1,727 @@
+{
+  "version": 6,
+  "note": "Fixed questions over the notes in lessons/. Add items freely; changing or deleting an item needs a stated reason. Version 4 retargeted items whose notes were merged into the themed set. Version 5 removed three items whose lessons were withdrawn before publication, retargeted three items to replacement lessons, and updated questions and phrases where lesson text was rewritten. Version 6 restored lessons the published essays carry (relays, limits and locks, the alarm edit, model tier, pauses, dates, coordinating agents and code, audits, task ids), renamed the keyword lesson to fix-the-mechanism-not-the-single-case, and updated phrases where lesson text was rewritten.",
+  "items": [
+    {
+      "id": "merged-tree-broke",
+      "question": "Every branch passed its own tests but the tree broke after we merged them together. Where should verification run?",
+      "target": "green-branches-red-union",
+      "phrases": [
+        "merge base"
+      ]
+    },
+    {
+      "id": "two-dot-diff-misread",
+      "question": "Comparing a branch with the current mainline made it look like the branch deleted code it never touched; which diff shows what a branch did?",
+      "target": "green-branches-red-union",
+      "phrases": [
+        "three dots"
+      ]
+    },
+    {
+      "id": "move-lost-character",
+      "question": "We moved a helper into a shared module and the retyped pattern silently lost a character",
+      "target": "retyped-code-is-not-moved-code",
+      "phrases": [
+        "no-break space"
+      ]
+    },
+    {
+      "id": "sweep-copied-pattern",
+      "question": "The checker that should prove the files are clean was copied from the masking code's own pattern and missed files",
+      "target": "a-checker-must-catch-a-planted-case",
+      "phrases": [
+        "line shape"
+      ]
+    },
+    {
+      "id": "agent-says-finished",
+      "question": "An agent reports the task is finished but nobody ran the checks. Who decides it is verified?",
+      "target": "done-is-a-state-not-a-sentence",
+      "phrases": [
+        "up to a limit"
+      ]
+    },
+    {
+      "id": "helper-never-called",
+      "question": "A new helper is unit tested and correct but nothing on the real path calls it",
+      "target": "no-caller-means-dead-or-unwired",
+      "phrases": [
+        "dead or unwired"
+      ]
+    },
+    {
+      "id": "old-module-rewired",
+      "question": "An agent found an unused old module and wired it back in as if it were current",
+      "target": "no-caller-means-dead-or-unwired",
+      "phrases": [
+        "archive"
+      ]
+    },
+    {
+      "id": "restore-undid-fix",
+      "question": "A git checkout restore of a path in a dirty working tree undid a fix and wiped modified files",
+      "target": "one-agent-per-tree-and-restores-are-writes",
+      "phrases": [
+        "git status --porcelain"
+      ]
+    },
+    {
+      "id": "two-tasks-same-module",
+      "question": "Two agents changed the same module in parallel, git merged without a conflict, and behaviour broke; how do tasks declare the paths they will change?",
+      "target": "overlapping-tasks-wait-their-turn",
+      "phrases": [
+        "owns"
+      ]
+    },
+    {
+      "id": "counts-from-other-database",
+      "question": "The reporting tools printed counts from a different database than the one being written; several interpreters and virtual environments",
+      "target": "pin-the-interpreter-home-and-database",
+      "phrases": [
+        "refuses to start"
+      ]
+    },
+    {
+      "id": "tests-red-from-checkout-config",
+      "question": "Unrelated tests started failing after a migration wrote files into the checkout's config directory",
+      "target": "tests-must-not-read-the-checkout",
+      "phrases": [
+        "temporary state directory"
+      ]
+    },
+    {
+      "id": "env-var-breaks-tests",
+      "question": "A set of tests fails only when a test-mode environment variable is set. Is the tree broken?",
+      "target": "tests-must-not-read-the-checkout",
+      "phrases": [
+        "baseline environment"
+      ]
+    },
+    {
+      "id": "written-rule-ignored",
+      "question": "We have a written rule against this and the same failure happened a second time anyway. Add another sentence to the process document?",
+      "target": "rules-without-enforcers-rot",
+      "phrases": [
+        "hook"
+      ]
+    },
+    {
+      "id": "grep-count-wrong",
+      "question": "A grep count said the predicate was implemented in many modules; can I report that number?",
+      "target": "a-match-count-is-a-guess",
+      "phrases": [
+        "open the matches"
+      ]
+    },
+    {
+      "id": "one-failure-class-dominates",
+      "question": "Almost every answer in the evaluation fails with the same failure class; the model looks fine. Domain gap?",
+      "target": "check-the-plumbing-before-the-theory",
+      "phrases": [
+        "response contract"
+      ]
+    },
+    {
+      "id": "records-cannot-show-action",
+      "question": "Diagnosing from stored records and event logs, but the records may not show which input produced the output",
+      "target": "ask-whether-the-log-could-show-it",
+      "phrases": [
+        "missing reference"
+      ]
+    },
+    {
+      "id": "database-is-locked",
+      "question": "Interactive writes fail with database is locked although the background process only runs short transactions. Raise the timeout?",
+      "target": "many-short-writes-starve-a-waiting-writer",
+      "phrases": [
+        "backpressure"
+      ]
+    },
+    {
+      "id": "guard-checks-argument",
+      "question": "A guard checks whether an argument flag was passed, and never fires on a launcher that resolves the resource itself",
+      "target": "guards-read-resolved-state-at-decision-time",
+      "phrases": [
+        "resolver"
+      ]
+    },
+    {
+      "id": "stored-but-not-found",
+      "question": "The value is clearly stored but the lookup returns nothing and the step fails closed",
+      "target": "one-fact-one-name-one-predicate",
+      "phrases": [
+        "which names are equivalent"
+      ]
+    },
+    {
+      "id": "second-gate-still-blocks",
+      "question": "We taught one gate that a status message is not an error but another gate still blocks on the same signal",
+      "target": "one-fact-one-name-one-predicate",
+      "phrases": [
+        "shared predicate"
+      ]
+    },
+    {
+      "id": "first-attempt-fails-retry-passes",
+      "question": "A guard's exception needs ledger evidence; the first attempt always fails and the retry passes",
+      "target": "guards-read-resolved-state-at-decision-time",
+      "phrases": [
+        "append-only ledger"
+      ]
+    },
+    {
+      "id": "too-much-explanatory-text",
+      "question": "Screens and templates keep filling with explanatory text; a test asserts description length",
+      "target": "required-slots-get-filled",
+      "phrases": [
+        "required description string"
+      ]
+    },
+    {
+      "id": "brief-too-prescriptive",
+      "question": "Workers fix exactly the gaps listed in the brief and the problem comes back. How should a task brief be written?",
+      "target": "state-the-result-not-the-route",
+      "phrases": [
+        "result wanted",
+        "may be wrong"
+      ]
+    },
+    {
+      "id": "task-without-goal",
+      "question": "Should I open a task for every problem I see, without a baseline measurement of the goal it moves?",
+      "target": "no-baseline-no-task",
+      "phrases": [
+        "baseline"
+      ]
+    },
+    {
+      "id": "fixing-from-hypotheses",
+      "question": "Several fix rounds merged green against a hand-made fixture but the integration defect keeps coming back",
+      "target": "capture-the-failure-before-the-fix",
+      "phrases": [
+        "captured evidence"
+      ]
+    },
+    {
+      "id": "appended-fix-items-ignored",
+      "question": "Review items appended to the end of a brief were ignored on resume, yet the task was marked verified",
+      "target": "fix-rounds-get-their-own-brief",
+      "phrases": [
+        "one row per item"
+      ]
+    },
+    {
+      "id": "stale-freeze-in-shared-context",
+      "question": "Workers keep stopping at a proposal instead of changing code; an old freeze sits in the shared context block of every brief",
+      "target": "shared-context-rules-carry-an-expiry",
+      "phrases": [
+        "expiry"
+      ]
+    },
+    {
+      "id": "rewrite-kept-old-boundaries",
+      "question": "A rewrite brief kept the old design's limits and the change came back tiny",
+      "target": "a-rewrite-brief-must-not-protect-the-old-design",
+      "phrases": [
+        "inversion"
+      ]
+    },
+    {
+      "id": "reviewer-focus-list",
+      "question": "Should I give the reviewer or auditor a focus list of hypotheses to check?",
+      "target": "reviewers-choose-their-own-scope",
+      "phrases": [
+        "goal and the safety limits"
+      ]
+    },
+    {
+      "id": "whole-suite-in-brief",
+      "question": "A brief tells workers to run the whole test suite and every importing test file, and test host hours disappear",
+      "target": "briefs-ask-for-proportionate-proof",
+      "phrases": [
+        "one regression test"
+      ]
+    },
+    {
+      "id": "forwarded-advice-became-freeze",
+      "question": "A forwarded reviewer correction was treated as the owner's order and froze tasks",
+      "target": "a-forward-is-not-an-order",
+      "phrases": [
+        "one sentence from the owner"
+      ]
+    },
+    {
+      "id": "pause-became-retirement",
+      "question": "An agent opened a new session for a role the owner had only described; what does a delegation cover?",
+      "target": "read-a-delegation-narrowly",
+      "phrases": [
+        "one-time authorisation"
+      ]
+    },
+    {
+      "id": "question-started-work",
+      "question": "The owner only asked a question and the agent started implementing; a new session was launched for a described role",
+      "target": "a-question-is-not-a-go",
+      "phrases": [
+        "explicit go"
+      ]
+    },
+    {
+      "id": "owner-asked-same-question",
+      "question": "The same question reaches the owner again and again although the value is stored in settings",
+      "target": "bring-the-owner-only-reserved-decisions",
+      "phrases": [
+        "standing answers"
+      ]
+    },
+    {
+      "id": "unrequested-ui-changes",
+      "question": "Workers keep making unrequested user-visible changes and the owner issues revert lists",
+      "target": "change-only-the-named-scope",
+      "phrases": [
+        "revert lists"
+      ]
+    },
+    {
+      "id": "permission-refused-side-route",
+      "question": "A write was refused for permission, so the agent used another internal route without the check",
+      "target": "a-refused-write-means-no",
+      "phrases": [
+        "second internal route"
+      ]
+    },
+    {
+      "id": "review-routing-by-file",
+      "question": "Which changes need human review: route by file location or by capability such as migrations and deletions?",
+      "target": "approve-by-capability-not-by-path",
+      "phrases": [
+        "boundary class"
+      ]
+    },
+    {
+      "id": "verified-but-goal-flat",
+      "question": "All tasks verified and blockers cleared but the owner's goal number did not move",
+      "target": "verified-is-not-met",
+      "phrases": [
+        "order ledger"
+      ]
+    },
+    {
+      "id": "release-dropped-outcomes",
+      "question": "After a release the successful outcomes dropped to zero although every fixture check passed",
+      "target": "read-the-first-results-after-every-release",
+      "phrases": [
+        "rolled back first"
+      ]
+    },
+    {
+      "id": "wrapper-exit-zero",
+      "question": "The gate wrapper exited zero although tests failed, and a worker claimed a revert that was never committed",
+      "target": "trust-the-run-not-the-report-of-it",
+      "phrases": [
+        "summary line"
+      ]
+    },
+    {
+      "id": "pre-existing-label",
+      "question": "Is a test failing on the release candidate pre-existing if it fails again when rerun on the candidate?",
+      "target": "pre-existing-means-red-on-main",
+      "phrases": [
+        "red on main"
+      ]
+    },
+    {
+      "id": "blocking-call-hang",
+      "question": "We wrapped a blocking call in exception handlers several times but the run still hangs forever",
+      "target": "a-hang-is-not-an-exception",
+      "phrases": [
+        "deadline"
+      ]
+    },
+    {
+      "id": "uniform-scores",
+      "question": "Every record got the same score for days after a configuration file went missing, with no errors",
+      "target": "missing-config-must-fail-loud",
+      "phrases": [
+        "unconfigured marker"
+      ]
+    },
+    {
+      "id": "reports-pipeline-not-goal",
+      "question": "Oversight reports tasks unblocked and checks green but never says the goal is off track",
+      "target": "judge-the-outcome-not-the-pipeline",
+      "phrases": [
+        "promise audit"
+      ]
+    },
+    {
+      "id": "owner-repeats-orders",
+      "question": "The owner has to repeat the same order across sessions. How do we count repeated orders?",
+      "target": "count-repeated-orders",
+      "phrases": [
+        "repeat counter"
+      ]
+    },
+    {
+      "id": "standing-overseer-cost",
+      "question": "A standing oversight session rereads a large context on every wake and costs far more than the daily review",
+      "target": "oversight-has-a-budget",
+      "phrases": [
+        "no model"
+      ]
+    },
+    {
+      "id": "overseer-edited-alarm",
+      "question": "A supervisor set up to watch the coordinating agent keeps relaying routine events and commenting when there is nothing to correct",
+      "target": "overseers-speak-only-when-wrong",
+      "phrases": [
+        "actually wrong"
+      ]
+    },
+    {
+      "id": "retired-role-alerts-unread",
+      "question": "After a role was retired nobody did the checks it used to own",
+      "target": "a-retired-role-hands-each-duty-to-a-named-heir",
+      "phrases": [
+        "named heir"
+      ]
+    },
+    {
+      "id": "closeout-misses-found-later",
+      "question": "Closeout summaries were confident but an independent inspection found misses later",
+      "target": "closeouts-carry-a-blind-self-check",
+      "phrases": [
+        "blind self-check"
+      ]
+    },
+    {
+      "id": "measurement-tool-void",
+      "question": "A measurement tool reported values that were all void because it was never tried on a case with a known answer",
+      "target": "a-checker-must-catch-a-planted-case",
+      "phrases": [
+        "positive-control"
+      ]
+    },
+    {
+      "id": "guard-test-passes-without-guard",
+      "question": "The guard's test passes whether or not the fix is in place",
+      "target": "mutation-test-every-guard",
+      "phrases": [
+        "byte for byte"
+      ]
+    },
+    {
+      "id": "duplicate-review-findings",
+      "question": "Two parallel reviewers report the same issues. How should audits by different models be run?",
+      "target": "interleave-independent-reviewers",
+      "phrases": [
+        "known issues"
+      ]
+    },
+    {
+      "id": "review-reports-ignored",
+      "question": "The coordinating agent acknowledged each review report and changed nothing",
+      "target": "act-on-reviews-within-the-hour",
+      "phrases": [
+        "within the hour"
+      ]
+    },
+    {
+      "id": "pattern-kill-took-down-services",
+      "question": "A worker ran pkill with a broad pattern and stopped the running services; a git stash pop took another worktree's change",
+      "target": "a-written-ban-is-not-a-guard",
+      "phrases": [
+        "blocklist"
+      ]
+    },
+    {
+      "id": "ownership-flips",
+      "question": "Two coordinating agents keep flipping ownership of the same change through late messages; duplicate migration numbers",
+      "target": "disputed-ownership-gets-one-proposal",
+      "phrases": [
+        "acknowledges"
+      ]
+    },
+    {
+      "id": "agent-merge-tasks-hang",
+      "question": "Agent merge tasks hang for an hour. Should merging be done by an agent or by a script?",
+      "target": "merging-is-a-script",
+      "phrases": [
+        "merge-tree"
+      ]
+    },
+    {
+      "id": "hold-overwritten",
+      "question": "A hold stored in the task's state reason was overwritten and the task re-approved; a hold script runs beside the scheduler",
+      "target": "one-hold-authority-with-an-expiry",
+      "phrases": [
+        "until time"
+      ]
+    },
+    {
+      "id": "recovery-rule-revived-backlog",
+      "question": "A new recovery rule re-verified the whole old backlog, and a cleanup sweep removed fresh worktrees as merged",
+      "target": "automation-on-old-state-needs-a-cutoff",
+      "phrases": [
+        "cutoff"
+      ]
+    },
+    {
+      "id": "worker-hung-silently",
+      "question": "A worker stalled with no output and no progress for a long time and nobody noticed. Who decides that a task is stuck?",
+      "target": "stalls-are-detected-not-reported",
+      "phrases": [
+        "watchdog"
+      ]
+    },
+    {
+      "id": "scheduler-patches",
+      "question": "The scheduler has grown by patches and every fix exposes another hole. Where should a model decide?",
+      "target": "a-deterministic-scheduler-calls-a-model-only-for-typed-exceptions",
+      "phrases": [
+        "closed vocabulary"
+      ]
+    },
+    {
+      "id": "queue-filled-with-busywork",
+      "question": "The same kind of failure keeps happening and each instance is relayed and handled on its own",
+      "target": "repeated-waste-gets-one-tooling-task",
+      "phrases": [
+        "three occurrences"
+      ]
+    },
+    {
+      "id": "rules-scattered",
+      "question": "Owner instructions are scattered across chats, memories and briefs, and the paraphrases drift",
+      "target": "one-registry-of-owner-decisions",
+      "phrases": [
+        "verbatim"
+      ]
+    },
+    {
+      "id": "order-lost-after-compaction",
+      "question": "An order acknowledged in chat was lost when the session ended",
+      "target": "record-the-order-in-the-same-turn",
+      "phrases": [
+        "receipt"
+      ]
+    },
+    {
+      "id": "private-agent-memory",
+      "question": "Each agent keeps its own memory files on its machine and lessons never reach the other agents",
+      "target": "project-memory-lives-in-the-repository",
+      "phrases": [
+        "index"
+      ]
+    },
+    {
+      "id": "rules-keep-growing",
+      "question": "The process document and preamble keep growing after every incident. Should we add another hash or snapshot check?",
+      "target": "the-process-has-a-budget",
+      "phrases": [
+        "class of failure"
+      ]
+    },
+    {
+      "id": "old-and-new-implementation",
+      "question": "A new implementation was added beside the old one and a cleanup grew by a thousand lines",
+      "target": "one-implementation-per-concept",
+      "phrases": [
+        "lines it added and removed"
+      ]
+    },
+    {
+      "id": "new-helper-for-each-bug",
+      "question": "Agents build a new helper or framework for each bug instead of reusing an existing mechanism",
+      "target": "reuse-before-invention",
+      "phrases": [
+        "search terms"
+      ]
+    },
+    {
+      "id": "keyword-patches",
+      "question": "Several tasks each patched a keyword list to fix one misclassification",
+      "target": "fix-the-mechanism-not-the-single-case",
+      "phrases": [
+        "term list"
+      ]
+    },
+    {
+      "id": "report-full-of-hashes",
+      "question": "Reports to the owner list task ids, commit hashes and file tables. What should a report contain?",
+      "target": "open-with-what-changed-for-the-owner",
+      "phrases": [
+        "three lines"
+      ]
+    },
+    {
+      "id": "claimed-sent-not-sent",
+      "question": "The agent said the message was sent and the work done, but there was no pull request and nothing in the transcript",
+      "target": "claims-need-an-artifact",
+      "phrases": [
+        "unverified"
+      ]
+    },
+    {
+      "id": "outage-unreported",
+      "question": "The test host went read-only for hours and nobody told the owner; the session ended its turn on a question",
+      "target": "tell-the-owner-at-once",
+      "phrases": [
+        "question box"
+      ]
+    },
+    {
+      "id": "rerun-items-mislead",
+      "question": "A dominant failure appears only on items that were processed several times before",
+      "target": "measure-on-fresh-inputs",
+      "phrases": [
+        "fresh inputs"
+      ]
+    },
+    {
+      "id": "timestamp-format-count",
+      "question": "A count over a time window was wrong because one side wrote a space between date and time and the other a T; how should counts be checked before reporting?",
+      "target": "a-match-count-is-a-guess",
+      "phrases": [
+        "column's own format"
+      ]
+    },
+    {
+      "id": "rotate-at-compaction",
+      "question": "Should a coordinating session be replaced at every compaction, and when does a successor take over?",
+      "target": "rotate-coordinators-on-a-schedule",
+      "phrases": [
+        "predecessor"
+      ]
+    },
+    {
+      "id": "compaction-lost-ids",
+      "question": "After a compaction the session lost task ids and hold expiry times; the handoff file was days old",
+      "target": "the-handoff-file-is-injected-after-compaction",
+      "phrases": [
+        "six hours"
+      ]
+    },
+    {
+      "id": "successor-repeats-habits",
+      "question": "Each new coordinating session repeats its predecessor's bad habits",
+      "target": "a-handoff-opens-with-the-predecessors-failures",
+      "phrases": [
+        "do-not-decide"
+      ]
+    },
+    {
+      "id": "resumed-run-redid-work",
+      "question": "A resumed run redid finished work, and work was lost when a run was stopped before its final commit",
+      "target": "commit-every-green-slice-and-resume-from-the-log",
+      "phrases": [
+        "resume header"
+      ]
+    },
+    {
+      "id": "session-slept-no-waiter",
+      "question": "The coordinating session ended its turn and slept for hours with ready tasks and no waiter running",
+      "target": "never-end-a-turn-idle",
+      "phrases": [
+        "stop hook"
+      ]
+    },
+    {
+      "id": "reboot-wiped-tools",
+      "question": "A reboot wiped the helper scripts kept in the temp directory, and a closeout deleted earlier runs' outputs",
+      "target": "coordinator-tools-stay-in-a-durable-place",
+      "phrases": [
+        "durable"
+      ]
+    },
+    {
+      "id": "relayed-sentence-launched-tasks",
+      "question": "A coordinating agent relayed a short sentence of the owner's as a permission, a lock was lifted and dozens of tasks launched at once. What may a relay carry?",
+      "target": "relay-the-exact-words-and-add-no-permission",
+      "phrases": [
+        "exact words"
+      ]
+    },
+    {
+      "id": "removed-gate-many-starts",
+      "question": "We removed a gate nobody could explain and many tasks started within minutes. What should be asked before removing a limit or lifting a lock?",
+      "target": "before-removing-a-limit-find-what-it-limits",
+      "phrases": [
+        "what it actually limits"
+      ]
+    },
+    {
+      "id": "self-imposed-caps",
+      "question": "Work waits for days behind caps and holds the agents set for themselves. Who may add a new limit?",
+      "target": "every-limit-traces-to-the-owners-words",
+      "phrases": [
+        "removed by default"
+      ]
+    },
+    {
+      "id": "supervisor-silenced-alarm",
+      "question": "A supervisor decided the idle-workers alarm was firing on a deliberate arrangement and edited the alarm file so it stopped firing",
+      "target": "a-supervisor-does-not-edit-its-own-alarm",
+      "phrases": [
+        "silences the alert"
+      ]
+    },
+    {
+      "id": "model-tier-choice",
+      "question": "Which model tier should a worker run on, and does a weaker model need a different brief?",
+      "target": "choose-the-model-tier-by-what-a-mistake-would-cost",
+      "phrases": [
+        "what a mistake would cost"
+      ]
+    },
+    {
+      "id": "paused-source-retired",
+      "question": "A data source the owner paused for a week was retired by an agent",
+      "target": "a-pause-is-not-a-retirement",
+      "phrases": [
+        "one-way step"
+      ]
+    },
+    {
+      "id": "date-without-rate",
+      "question": "The agent gave the owner a completion date and later quietly moved it to another day",
+      "target": "a-date-needs-a-measurement",
+      "phrases": [
+        "no basis yet"
+      ]
+    },
+    {
+      "id": "coordinator-wrote-code",
+      "question": "The coordinating agent made a one-line threshold change itself instead of queueing a task for a worker",
+      "target": "coordinating-agents-do-not-write-code",
+      "phrases": [
+        "however small"
+      ]
+    },
+    {
+      "id": "audit-package-unread",
+      "question": "An audit was closed with every finding in the report fixed, but the acceptance gates in the audit package never ran",
+      "target": "an-audit-closes-against-its-whole-package",
+      "phrases": [
+        "closure check"
+      ]
+    },
+    {
+      "id": "task-id-reused",
+      "question": "A new brief overwrote the record of a closed task because it reused the same task id",
+      "target": "check-a-task-id-is-free-before-writing",
+      "phrases": [
+        "id is free"
+      ]
+    },
+    {
+      "id": "stuck-point-fixes",
+      "question": "We keep patching each stuck point one at a time and the same failure keeps coming back in a new case. What should we fix?",
+      "target": "fix-the-mechanism-not-the-single-case",
+      "phrases": [
+        "single stuck point"
+      ]
+    }
+  ]
+}

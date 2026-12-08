@@ -1,0 +1,12 @@
+category,family,events,tasks_affected,share_of_events_pct
+Tests or build red at the check,failed verification,144,90,4.8
+Merge conflict with newer mainline,failed verification,79,69,2.6
+No-change guard: a fix task changed nothing,failed verification,96,77,3.2
+"Process contract: unclean work tree, missing evidence marker or proof",failed verification,242,215,8.1
+"Verification infrastructure: timeout, tool crash, disagreement between stages",failed verification,47,40,1.6
+"Failed verification, cause not recoverable from the logs",failed verification,371,302,12.4
+Agent stalled: no output for a set interval,stalled,167,149,5.6
+Agent ended its run reporting itself blocked,blocked,894,846,29.9
+"Held, superseded or sent back by the owner, a coordinating agent, or an upstream failure",blocked,321,303,10.7
+Orchestration fault: launch error or agent process vanished without a result,blocked,224,195,7.5
+Run finished but its report left items open without a follow-up task,partial,157,117,5.2

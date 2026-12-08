@@ -1,0 +1,55 @@
+{
+ "schema": "order-ledger/1",
+ "note": "One row per owner order. Rows are never deleted; a repeat of an existing order increments times_asked and appends to asked_at. Example content only.",
+ "statuses": [
+  "open",
+  "done",
+  "on-time",
+  "late",
+  "not-started",
+  "no-effect"
+ ],
+ "rows": [
+  {
+   "id": "L-031",
+   "area": "tooling",
+   "ask": "Add a dry-run option to the nightly export.",
+   "source": "owner",
+   "first_asked": "2026-11-02T22:10:00Z",
+   "asked_at": [
+    "2026-11-02T22:10:00Z",
+    "2026-11-04T21:55:00Z"
+   ],
+   "times_asked": 2,
+   "check": "export --dry-run lists the files it would write and writes nothing; a test proves both.",
+   "due": "2026-11-09T23:59:00Z",
+   "status": "on-time",
+   "effect": "Option released; first dry run read and matched the real run's file list.",
+   "evidence": [
+    "tests/export/test_dry_run.py",
+    "release-ledger entry for the 2026-11-05 release"
+   ],
+   "receipt": "recorded L-031, acceptance: dry run lists files and writes nothing, proven by a test"
+  },
+  {
+   "id": "L-047",
+   "area": "release",
+   "ask": "Bring the median time from verified to released under one hour.",
+   "source": "owner",
+   "first_asked": "2026-10-17T21:40:00Z",
+   "asked_at": [
+    "2026-10-17T21:40:00Z"
+   ],
+   "times_asked": 1,
+   "check": "Median minutes from a work task's verified event to the next release, over seven days, is under 60.",
+   "due": "2026-10-26T00:00:00Z",
+   "status": "no-effect",
+   "effect": "Batching threshold lowered; the median did not move because the age limit, not the count, was binding.",
+   "evidence": [
+    "queries/verified_to_release.sql",
+    "out/verified_to_release_2026-10-26.csv"
+   ],
+   "receipt": "recorded L-047, acceptance: seven-day median under 60 minutes"
+  }
+ ]
+}

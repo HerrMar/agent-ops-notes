@@ -1,0 +1,5 @@
+split_date,period,days,releases,releases_per_day,gap_hours_median,gap_hours_p90,rollbacks,rollbacks_per_100_releases,work_tasks_verified,work_tasks_verified_per_release,verified_to_next_release_min_p50,verified_to_next_release_min_p90
+2026-11-02,before,18,417,23.17,0.47,2.08,3,0.72,3745,9.0,23.5,193.8
+2026-11-02,after,35,296,8.46,1.16,7.21,4,1.35,2724,9.2,125.5,582.5
+2026-10-29,before,14,310,22.14,0.49,2.08,3,0.97,3100,10.0,23.2,193.3
+2026-10-29,after,39,403,10.33,0.68,6.18,4,0.99,3369,8.4,93.3,515.2
